@@ -1,14 +1,14 @@
 {
   "lockfileVersion": 2,
   "packages": {
-    "https://github.com/brekk/dye/archive/refs/tags/v0.0.12.zip": {
-      "buildHash": "fab3af92ab65115de7709f6f08cff7d7",
+    "https://github.com/brekk/dye/archive/refs/tags/v0.1.0.zip": {
+      "buildHash": "38f92934a29e43bd2ed63e35c6c39e15",
       "dependencies": [
         "https://github.com/brekk/study/archive/refs/tags/v0.2.0.zip"
       ],
       "name": "dye",
-      "version": "0.0.12",
-      "versionHash": "c99de30e5c0b887bc1fe2f7bc115e5f0"
+      "version": "0.1.0",
+      "versionHash": "e399d087e65d1078687b468694325046"
     },
     "https://github.com/brekk/freitag/archive/refs/tags/v3.0.1.zip": {
       "buildHash": "75cd81d88f16ba29e41e73242590a63a",

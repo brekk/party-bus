@@ -7,8 +7,8 @@
   },
   "dependencies": [
     {
-      "minVersion": "0.0.12",
-      "url": "https://github.com/brekk/dye/archive/refs/tags/v0.0.12.zip",
+      "minVersion": "0.1.0",
+      "url": "https://github.com/brekk/dye/archive/refs/tags/v0.1.0.zip",
       "description": "Dye"
     },
     {

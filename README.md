@@ -5,7 +5,7 @@ A conditional and tagged logger designed to be a near drop-in replacement for `I
 
 
 [![Madlib Project Badge](https://img.shields.io/badge/madlib-purple?logo=github&logoSize=auto)](//github.com/madlib-lang/madlib) <!-- $MADLIB.projectBadge -->
-[![PartyBus v1.0.5](https://img.shields.io/badge/v1.0.5-purple?label=version)](//github.com/brekk/party-bus) <!-- $MADLIB.json.version -->
+[![PartyBus v1.0.6](https://img.shields.io/badge/v1.0.6-purple?label=version)](//github.com/brekk/party-bus) <!-- $MADLIB.json.version -->
 
 ---
 

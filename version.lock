@@ -1,5 +1,5 @@
 {
-  "buildHash": "6219f8e21d005b25750800f679986463",
+  "buildHash": "7680e06f419f5276dc9e558d4e5e070a",
   "jsApi": {
     "apiAliases": {
       "MightEffect a": "(String -> a -> Meh)",

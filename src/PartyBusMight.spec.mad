@@ -1,7 +1,7 @@
 import Study from "Study"
 import Might from "might"
+
 // placeholder path
-import Baton from "might/Baton"
 
 import Dec from "@/Decorator"
 import PartyBus from "@/PartyBus"
@@ -16,15 +16,15 @@ mkConfig = (log, shouldCheck) => (
     decorate: Dec.none,
     check: (_, _, _) => shouldCheck,
     change: (n) => n * 2,
-    effect: (_, y) => Baton.changeDrop((xs) => xs ++ [y], log),
+    effect: (_, y) => Might.changeDrop((xs) => xs ++ [y], log),
   }
 )
 Study.report(
   (shouldCheck) => Might.run(
     do {
-      log <- Baton.might([])
+      log <- Might.mightBe([])
       out <- PartyBus.signalWithConfigM(mkConfig(log, shouldCheck), t, "hi", 2)
-      logged <- Baton.grab(log)
+      logged <- Might.grab(log)
       return Might.mighty(#[out, logged])
     },
   ),
@@ -34,9 +34,9 @@ Study.report(
 Study.report(
   (_) => Might.run(
     do {
-      log <- Baton.might([])
+      log <- Might.mightBe([])
       _ <- Might.mighty(PartyBus.signalWithConfigM(mkConfig(log, true), t, "hi", 2))
-      return Baton.grab(log)
+      return Might.grab(log)
     },
   ),
   "signalWithConfigM defers until run",
@@ -45,10 +45,10 @@ Study.report(
 Study.report(
   (_) => Might.run(
     do {
-      log <- Baton.might([])
-      mark = (s) => (_, _) => Baton.changeDrop((xs) => xs ++ [s], log)
+      log <- Might.mightBe([])
+      mark = (s) => (_, _) => Might.changeDrop((xs) => xs ++ [s], log)
       _ <- PartyBus.sinks([mark("a"), mark("b")], "m", 1)
-      return Baton.grab(log)
+      return Might.grab(log)
     },
   ),
   "sinks order",
@@ -57,15 +57,15 @@ Study.report(
 Study.report(
   (_) => Might.run(
     do {
-      b <- Baton.might(0)
+      b <- Might.mightBe(0)
       eager = (_, x) => {
-        Might.run(Baton.changeDrop((n) => n + 1, b))
+        Might.run(Might.changeDrop((n) => n + 1, b))
         return x
       }
       pending = PartyBus.delay(eager, "m", {})
-      before <- Baton.grab(b)
+      before <- Might.grab(b)
       _ <- pending
-      after <- Baton.grab(b)
+      after <- Might.grab(b)
       return Might.mighty(#[before, after])
     },
   ),
@@ -79,27 +79,27 @@ mkEagerConfig = (log, shouldCheck) => (
     check: (_, _, _) => shouldCheck,
     change: (n) => n * 2,
     effect: (_, y) => {
-      Might.run(Baton.changeDrop((xs) => xs ++ [y], log))
+      Might.run(Might.changeDrop((xs) => xs ++ [y], log))
       return y
     },
   }
 )
 Study.report(
   (shouldCheck) => {
-    log = Baton.baton([])
+    log = Might.be([])
     out = PartyBus.signalWithConfig(mkEagerConfig(log, shouldCheck), t, "hi", 2)
-    return #[out, Might.run(Baton.grab(log))]
+    return #[out, Might.run(Might.grab(log))]
   },
   "signalWithConfig (eager) logs through the lift",
   [#[true, #[2, [4]]], #[false, #[2, []]]],
 )
 Study.report(
   (_) => {
-    log = Baton.baton([])
+    log = Might.be([])
     sig = PartyBus.signalWithConfig(mkEagerConfig(log, true), t)
     sig("a", 1)
     sig("b", 2)
-    return Might.run(Baton.grab(log))
+    return Might.run(Might.grab(log))
   },
   "signalWithConfig (eager) partial application",
   [#[0, [2, 4]]],

@@ -4,7 +4,6 @@ import List from "List"
 import Study from "Study"
 import Tag from "freitag/Tag"
 import Might from "might"
-import Baton from "might/Baton"
 
 import Json from "@/Json"
 
@@ -15,15 +14,15 @@ mkConfig = (n, shouldCheck) => (
   {
     check: (_, _, _) => shouldCheck,
     convert: (_, m, _) => Print.string(m),
-    effect: (_) => Baton.changeDrop((c) => c + 1, n),
+    effect: (_) => Might.changeDrop((c) => c + 1, n),
   }
 )
 Study.report(
   (shouldCheck) => Might.run(
     do {
-      n <- Baton.might(0)
+      n <- Might.mightBe(0)
       _ <- Json.signalWithConfigM(mkConfig(n, shouldCheck), t, "hi", 1)
-      return Baton.grab(n)
+      return Might.grab(n)
     },
   ),
   "Json.signalWithConfigM",
@@ -32,9 +31,9 @@ Study.report(
 Study.report(
   (_) => Might.run(
     do {
-      n <- Baton.might(0)
+      n <- Might.mightBe(0)
       _ <- Might.mighty(Json.signalWithConfigM(mkConfig(n, true), t, "hi", 1))
-      return Baton.grab(n)
+      return Might.grab(n)
     },
   ),
   "Json.signalWithConfigM defers until run",
@@ -45,12 +44,12 @@ Study.report(
 Study.report(
   (k) => Might.run(
     do {
-      n <- Baton.might(0)
+      n <- Might.mightBe(0)
       _ <- Might.forEach(
         (_) => Json.signalWithConfigM(mkConfig(n, true), t, "hi", {}),
         List.range(0, k),
       )
-      return Baton.grab(n)
+      return Might.grab(n)
     },
   ),
   "one effect per signal",
@@ -60,25 +59,25 @@ mkEagerConfig = (n, shouldCheck) => (
   {
     check: (_, _, _) => shouldCheck,
     convert: (_, m, _) => Print.string(m),
-    effect: (_) => Might.run(Baton.changeDrop((c) => c + 1, n)),
+    effect: (_) => Might.run(Might.changeDrop((c) => c + 1, n)),
   }
 )
 Study.report(
   (shouldCheck) => {
-    n = Baton.baton(0)
+    n = Might.be(0)
     out = Json.signalWithConfig(mkEagerConfig(n, shouldCheck), t, "hi", 1)
-    return #[out, Might.run(Baton.grab(n))]
+    return #[out, Might.run(Might.grab(n))]
   },
   "Json.signalWithConfig (eager) logs through the lift",
   [#[true, #[1, 1]], #[false, #[1, 0]]],
 )
 Study.report(
   (_) => {
-    n = Baton.baton(0)
+    n = Might.be(0)
     sig = Json.signalWithConfig(mkEagerConfig(n, true), t)
     sig("a", 1)
     sig("b", 2)
-    return Might.run(Baton.grab(n))
+    return Might.run(Might.grab(n))
   },
   "Json.signalWithConfig (eager) partial application",
   [#[0, 2]],

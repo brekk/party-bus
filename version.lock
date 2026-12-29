@@ -1,5 +1,5 @@
 {
-  "buildHash": "644e409a3cd7c56aaed22fdc48e4f53c",
+  "buildHash": "644afe4eeaafac32db45e203c21ae261",
   "jsApi": {
     "apiAliases": {
        "MightEffect a": "(String -> a -> Meh)",
@@ -112,5 +112,5 @@
     },
     "apiTypes": {}
   },
-  "versionHash": "ea9495d53d78b5a6cd250a78ead42aa0"
+  "versionHash": "20dfa789c2d17f69d7b957a95712b9f0"
 }
